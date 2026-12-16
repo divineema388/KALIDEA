@@ -1,0 +1,57 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+.whatsapp-doodle-light {
+  background-color: #EFEAE2;
+  background-image: radial-gradient(rgba(120, 113, 108, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(120, 113, 108, 0.08) 1px, #EFEAE2 1px);
+  background-size: 26px 26px;
+  background-position: 0 0, 13px 13px;
+}
+
+.whatsapp-doodle-dark {
+  background-color: #0B141A;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.03) 1px, #0B141A 1px);
+  background-size: 26px 26px;
+  background-position: 0 0, 13px 13px;
+}
+
+.wallpaper-sage {
+  background-color: #E3EFE8;
+  background-image: radial-gradient(rgba(18, 140, 126, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.wallpaper-blueprint {
+  background-color: #0F172A;
+  background-image: linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.wallpaper-chalk {
+  background-color: #FAF9F6;
+}
+
+/* Custom thin scrollbars inside phone frames */
+.phone-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.phone-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.phone-scroll::-webkit-scrollbar-thumb {
+  background: rgba(120, 113, 108, 0.25);
+  border-radius: 9999px;
+}

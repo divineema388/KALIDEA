@@ -1,0 +1,3 @@
+#!/bin/sh
+# Gradle wrapper bootstrap script for DEA Labs LAN Chat
+exec gradle "$@"

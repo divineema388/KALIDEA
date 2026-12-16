@@ -1,0 +1,6 @@
+{
+  "name": "DEA Labs LAN Chat",
+  "description": "Offline Android LAN Chat app (Java, XML, Sockets, Room) with interactive dual-device LAN simulator and full Android Studio project explorer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

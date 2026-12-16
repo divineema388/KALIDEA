@@ -1,0 +1,62 @@
+name: Android Release APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build Release APK & Publish GitHub Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Locate Android project root and grant gradlew permission
+        run: |
+          if [ -d "android-project" ]; then
+            echo "ANDROID_DIR=android-project" >> $GITHUB_ENV
+            chmod +x android-project/gradlew
+          else
+            echo "ANDROID_DIR=." >> $GITHUB_ENV
+            chmod +x gradlew
+          fi
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Build Release APK with Gradle
+        working-directory: ${{ env.ANDROID_DIR }}
+        run: ./gradlew assembleRelease --stacktrace
+
+      - name: Rename Release APK
+        working-directory: ${{ env.ANDROID_DIR }}
+        run: |
+          APK_PATH=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          cp "$APK_PATH" app/build/outputs/apk/release/DEA-Labs-LAN-Chat-${{ github.ref_name }}.apk
+
+      - name: Upload Release APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DEA-Labs-LAN-Chat-release
+          path: ${{ env.ANDROID_DIR }}/app/build/outputs/apk/release/DEA-Labs-LAN-Chat-${{ github.ref_name }}.apk
+
+      - name: Create GitHub Release with APK attached
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.ANDROID_DIR }}/app/build/outputs/apk/release/DEA-Labs-LAN-Chat-${{ github.ref_name }}.apk
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

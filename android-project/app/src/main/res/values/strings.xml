@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DEA Labs LAN Chat</string>
+    <string name="tagline">Offline Wi-Fi &amp; Hotspot Messenger</string>
+    <string name="host_chat">HOST CHAT</string>
+    <string name="join_chat">JOIN CHAT</string>
+</resources>

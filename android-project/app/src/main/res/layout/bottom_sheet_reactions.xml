@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:id="@+id/llQuickReactions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingBottom="12dp" />
+
+    <TextView android:id="@+id/actionReply" android:layout_width="match_parent" android:layout_height="46dp" android:gravity="center_vertical" android:text="↩  Reply" android:textSize="15sp" />
+    <TextView android:id="@+id/actionEdit" android:layout_width="match_parent" android:layout_height="46dp" android:gravity="center_vertical" android:text="✏️  Edit Message" android:textSize="15sp" />
+    <TextView android:id="@+id/actionForward" android:layout_width="match_parent" android:layout_height="46dp" android:gravity="center_vertical" android:text="↪  Forward" android:textSize="15sp" />
+    <TextView android:id="@+id/actionCopy" android:layout_width="match_parent" android:layout_height="46dp" android:gravity="center_vertical" android:text="📋  Copy" android:textSize="15sp" />
+    <TextView android:id="@+id/actionPin" android:layout_width="match_parent" android:layout_height="46dp" android:gravity="center_vertical" android:text="📌  Pin / Unpin" android:textSize="15sp" />
+    <TextView android:id="@+id/actionDeleteMe" android:layout_width="match_parent" android:layout_height="46dp" android:gravity="center_vertical" android:text="🗑️  Delete for Me" android:textColor="#DC2626" android:textSize="15sp" />
+    <TextView android:id="@+id/actionDeleteAll" android:layout_width="match_parent" android:layout_height="46dp" android:gravity="center_vertical" android:text="⛔  Delete for Everyone" android:textColor="#DC2626" android:textSize="15sp" />
+</LinearLayout>

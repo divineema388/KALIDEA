@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="dea_emerald_dark">#075E54</color>
+    <color name="dea_emerald">#128C7E</color>
+    <color name="dea_teal_accent">#25D366</color>
+    <color name="dea_bubble_sent">#DCF8C6</color>
+    <color name="dea_bubble_received">#FFFFFF</color>
+    <color name="dea_bubble_sent_dark">#005C4B</color>
+    <color name="dea_bubble_received_dark">#202C33</color>
+    <color name="dea_wallpaper_light">#EFEAE2</color>
+    <color name="dea_wallpaper_dark">#0B141A</color>
+    <color name="dea_text_primary">#111B21</color>
+    <color name="dea_text_secondary">#667781</color>
+    <color name="dea_tick_seen">#34B7F1</color>
+</resources>

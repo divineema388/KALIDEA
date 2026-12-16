@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Settings"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnOpenProfileSettings"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Edit Profile (Name, Avatar, About)" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Appearance"
+            android:textStyle="bold" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/swDarkMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Dark Mode" />
+
+        <Button
+            android:id="@+id/btnPickWallpaper"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Chat Wallpaper (5 Themes)" />
+
+        <RadioGroup
+            android:id="@+id/rgFontSize"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <RadioButton android:id="@+id/rbFontSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Small" />
+            <RadioButton android:id="@+id/rbFontMedium" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Medium" />
+            <RadioButton android:id="@+id/rbFontLarge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Large" />
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Notifications"
+            android:textStyle="bold" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swNotifications" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Enable Notifications" />
+        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swNotifSound" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Notification Sound" />
+        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swNotifVibrate" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Vibration" />
+        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swNotifPreview" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Show Message Preview" />
+        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swPrivateNotif" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Private Chat Notifications" />
+        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swGroupNotif" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Group Chat Notifications" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Chat &amp; Privacy"
+            android:textStyle="bold" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swEnterToSend" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Enter to Send" />
+        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swShowTime" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Show Message Timestamps" />
+        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swReadReceipts" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Show Read Receipts (Blue Ticks)" />
+        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swAutoDownload" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Auto-Download Images" />
+        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swShowOnline" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Show Online Status" />
+        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swShowTyping" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Show Typing Indicator" />
+
+        <Button
+            android:id="@+id/btnClearChatHistory"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Clear All Chat History"
+            android:textColor="#DC2626" />
+
+        <TextView
+            android:id="@+id/tvAboutInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:textSize="13sp" />
+    </LinearLayout>
+</ScrollView>

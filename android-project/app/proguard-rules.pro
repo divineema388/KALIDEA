@@ -1,0 +1,3 @@
+-keep class com.dealabs.landchat.models.** { *; }
+-keep class com.dealabs.landchat.network.** { *; }
+-keepattributes *Annotation*
