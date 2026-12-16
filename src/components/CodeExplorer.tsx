@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Check, Copy, Download, FileCode2, FolderTree, Search } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Check, Copy, Download, FileCode2, FolderTree, RefreshCw, Search } from 'lucide-react';
 
 interface ProjectFile {
   path: string;
@@ -8,39 +8,93 @@ interface ProjectFile {
   category: string;
 }
 
+async function fetchJsonWithRetry<T>(url: string, signal: AbortSignal, retries = 2): Promise<T> {
+  let lastError: unknown;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const response = await fetch(url, { signal });
+      if (!response.ok) {
+        throw new Error(`Request failed (${response.status})`);
+      }
+      return (await response.json()) as T;
+    } catch (err) {
+      if (signal.aborted) throw err;
+      lastError = err;
+      if (attempt < retries) {
+        await new Promise((resolve) => setTimeout(resolve, 450 * (attempt + 1)));
+      }
+    }
+  }
+  throw lastError;
+}
+
 export function CodeExplorer() {
   const [files, setFiles] = useState<ProjectFile[]>([]);
   const [selectedPath, setSelectedPath] = useState<string>('');
   const [fileContent, setFileContent] = useState<string>('');
   const [loadingTree, setLoadingTree] = useState(true);
   const [loadingFile, setLoadingFile] = useState(false);
+  const [treeError, setTreeError] = useState<string | null>(null);
+  const [fileError, setFileError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<string>('All');
   const [copied, setCopied] = useState(false);
+  const [reloadNonce, setReloadNonce] = useState(0);
 
-  useEffect(() => {
-    fetch('/api/project-tree')
-      .then((r) => r.json())
+  const loadTree = useCallback((signal: AbortSignal) => {
+    setLoadingTree(true);
+    setTreeError(null);
+    fetchJsonWithRetry<{ files?: ProjectFile[] }>('/api/project-tree', signal)
       .then((data) => {
-        const list: ProjectFile[] = data.files || [];
+        const list = data.files || [];
         setFiles(list);
         const defaultFile =
           list.find((f) => f.path.endsWith('ChatServer.java')) ||
           list.find((f) => f.path.endsWith('.java')) ||
           list[0];
-        if (defaultFile) setSelectedPath(defaultFile.path);
+        if (defaultFile) {
+          setSelectedPath((prev) => prev || defaultFile.path);
+        }
       })
-      .finally(() => setLoadingTree(false));
+      .catch((err) => {
+        if (!signal.aborted) {
+          setTreeError(err instanceof Error ? err.message : 'Unable to load project files');
+        }
+      })
+      .finally(() => {
+        if (!signal.aborted) setLoadingTree(false);
+      });
   }, []);
 
   useEffect(() => {
+    const controller = new AbortController();
+    loadTree(controller.signal);
+    return () => controller.abort();
+  }, [loadTree, reloadNonce]);
+
+  useEffect(() => {
     if (!selectedPath) return;
+    const controller = new AbortController();
     setLoadingFile(true);
-    fetch(`/api/project-file?path=${encodeURIComponent(selectedPath)}`)
-      .then((r) => r.json())
-      .then((data) => setFileContent(data.content || ''))
-      .finally(() => setLoadingFile(false));
-  }, [selectedPath]);
+    setFileError(null);
+    fetchJsonWithRetry<{ content?: string }>(
+      `/api/project-file?path=${encodeURIComponent(selectedPath)}`,
+      controller.signal
+    )
+      .then((data) => {
+        setFileContent(data.content || '');
+      })
+      .catch((err) => {
+        if (!controller.signal.aborted) {
+          setFileError(err instanceof Error ? err.message : 'Unable to load source file');
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoadingFile(false);
+      });
+
+    return () => controller.abort();
+  }, [selectedPath, reloadNonce]);
 
   const categories = ['All', 'Java', 'XML', 'Gradle', 'Workflow'];
 
@@ -55,9 +109,14 @@ export function CodeExplorer() {
   }, [files, categoryFilter, searchQuery]);
 
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(fileContent);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1600);
+    if (!fileContent) return;
+    try {
+      await navigator.clipboard.writeText(fileContent);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      // Clipboard API unavailable in restricted contexts
+    }
   };
 
   const lines = fileContent.split('\n');
@@ -80,6 +139,7 @@ export function CodeExplorer() {
 
         <a
           href="/api/download-zip"
+          download="DEA-Labs-LAN-Chat-Android.zip"
           className="inline-flex items-center gap-2 rounded-lg bg-[#128C7E] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#075E54] whitespace-nowrap shrink-0"
         >
           <Download className="h-4 w-4" />
@@ -122,6 +182,17 @@ export function CodeExplorer() {
           <div className="max-h-[640px] overflow-y-auto divide-y divide-stone-100 dark:divide-slate-800/80">
             {loadingTree ? (
               <div className="p-6 text-sm text-stone-500">Loading project tree...</div>
+            ) : treeError ? (
+              <div className="p-6 text-sm text-stone-600 dark:text-slate-300">
+                <p>Could not load file tree ({treeError}).</p>
+                <button
+                  onClick={() => setReloadNonce((n) => n + 1)}
+                  className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[#128C7E] px-3 py-1.5 text-xs font-semibold text-white"
+                >
+                  <RefreshCw className="h-3.5 w-3.5" />
+                  Retry
+                </button>
+              </div>
             ) : filteredFiles.length === 0 ? (
               <div className="p-6 text-sm text-stone-500">No files match your filter.</div>
             ) : (
@@ -181,6 +252,17 @@ export function CodeExplorer() {
           <div className="max-h-[680px] overflow-auto bg-[#0F172A] p-4 font-mono text-xs leading-6 text-slate-200">
             {loadingFile ? (
               <div className="text-slate-400">Reading file...</div>
+            ) : fileError ? (
+              <div className="text-red-300">
+                <p>Unable to read file ({fileError}).</p>
+                <button
+                  onClick={() => setReloadNonce((n) => n + 1)}
+                  className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[#128C7E] px-3 py-1.5 text-xs font-semibold text-white"
+                >
+                  <RefreshCw className="h-3.5 w-3.5" />
+                  Retry
+                </button>
+              </div>
             ) : (
               <table className="w-full border-collapse">
                 <tbody>

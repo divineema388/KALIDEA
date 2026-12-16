@@ -658,6 +658,7 @@ export default function App() {
           <div className="flex items-center shrink-0">
             <a
               href="/api/download-zip"
+              download="DEA-Labs-LAN-Chat-Android.zip"
               className="inline-flex items-center gap-2 rounded-lg bg-[#128C7E] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#075E54] whitespace-nowrap shrink-0"
             >
               <Download className="h-3.5 w-3.5" />

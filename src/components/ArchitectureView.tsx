@@ -60,6 +60,7 @@ export function ArchitectureView({ onOpenExplorer }: Props) {
           </button>
           <a
             href="/api/download-zip"
+            download="DEA-Labs-LAN-Chat-Android.zip"
             className="inline-flex items-center gap-2 rounded-lg bg-[#128C7E] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#075E54] whitespace-nowrap shrink-0"
           >
             <Download className="h-4 w-4" />
